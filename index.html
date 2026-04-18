@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darsh Yogesh Thakor - Data Scientist Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .resume-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .resume-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .resume-btn:hover::after {
+            width: 0;
+        }
+
+        /* Hero Section - Full Screen Landing */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.1); opacity: 0.25; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            max-width: 1200px;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 .wave {
+            display: inline-block;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .name {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .title {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .typewriter {
+            border-right: 3px solid #667eea;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: #667eea; }
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .code-illustration {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #667eea;
+            animation: float-card 6s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        .floating-card:nth-child(1) {
+            top: 50px;
+            left: 20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 150px;
+            right: 30px;
+            animation-delay: 2s;
+        }
+
+        .floating-card:nth-child(3) {
+            bottom: 100px;
+            left: 40px;
+            animation-delay: 4s;
+        }
+
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(2deg); opacity: 1; }
+        }
+
+        .center-icon {
+            font-size: 6rem;
+            animation: pulse-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .contact-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-icons a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .contact-icons a:hover {
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #667eea;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* About Section */
+        .about-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: #0f1429;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: #c0c0c0;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tech Stack Section */
+        .tech-stack-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .tech-stack-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .tech-icon {
+            font-size: 3.5rem;
+            filter: grayscale(30%);
+            transition: filter 0.3s;
+        }
+
+        .tech-item:hover .tech-icon {
+            filter: grayscale(0%);
+        }
+
+        .tech-name {
+            color: #b0b0b0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: #0f1429;
+        }
+
+        .testimonial-content {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            font-size: 4rem;
+            color: #667eea;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #c0c0c0;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.3rem;
+            color: #c0c0c0;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-card a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: #667eea;
+        }
+
+        .cta-text {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-top: 3rem;
+            font-weight: 600;
+        }
+
+        /* Resume Section */
+        .resume-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: #0f1429;
+        }
+
+        .resume-content {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .resume-display {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            margin-top: 2rem;
+        }
+
+        .resume-display h3 {
+            color: #0a0e27;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .resume-display h4 {
+            color: #667eea;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .resume-display p, .resume-display li {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .resume-display ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resume-display li {
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .resume-header h3 {
+            color: #0a0e27;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            border: none;
+        }
+
+        .resume-contact {
+            color: #667eea;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .resume-section-title {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            margin: 2rem -3rem 1rem -3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .job-entry {
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .job-company {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .download-resume-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+
+        .download-resume-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .skills-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 0.6rem 0;
+            color: #c0c0c0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .skill-card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        /* Experience & Projects Section */
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+        }
+
+        .content-section:nth-child(odd) {
+            background: #0f1429;
+        }
+
+        .content-section:nth-child(even) {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .section-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .accordion-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .accordion-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .accordion-header h3 {
+            color: #667eea;
+            margin: 0 0 0.3rem 0;
+            font-size: 1.4rem;
+        }
+
+        .accordion-header .company {
+            color: #888;
+            font-size: 1rem;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .accordion-icon {
+            font-size: 1.8rem;
+            color: #667eea;
+            transition: transform 0.3s;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding: 0 2rem;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1500px;
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        .experience-details ul,
+        .project-details ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .experience-details li,
+        .project-details li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #c0c0c0;
+            font-size: 1.05rem;
+        }
+
+        .experience-details li::before,
+        .project-details li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .project-description {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .project-details h4 {
+            color: #667eea;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.8rem;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .github-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Education Section */
+        .education-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 40px;
+            background: #0f1429;
+        }
+
+        .education-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .education-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .education-card .date {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .education-card p {
+            color: #c0c0c0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .education-card strong {
+            color: #e0e0e0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 3rem 40px;
+            text-align: center;
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        footer p {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+        }
+
+        .footer-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-text .tagline {
+                font-size: 1.4rem;
+            }
+
+            .hero-text .name {
+                font-size: 3rem;
+            }
+
+            .hero-text .title {
+                font-size: 2rem;
+                justify-content: center;
+            }
+
+            .code-illustration {
+                width: 300px;
+                height: 300px;
+            }
+
+            .floating-card {
+                font-size: 0.75rem;
+                padding: 1rem;
+            }
+
+            .center-icon {
+                font-size: 4rem;
+            }
+
+            .contact-icons {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero-text .tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-text .name {
+                font-size: 2.5rem;
+            }
+
+            .hero-text .title {
+                font-size: 1.5rem;
+            }
+
+            .code-illustration {
+                width: 250px;
+                height: 250px;
+            }
+
+            .floating-card {
+                font-size: 0.65rem;
+                padding: 0.8rem;
+            }
+
+            .center-icon {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .accordion-header h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo" onclick="document.getElementById('home').scrollIntoView({behavior: 'smooth'})">DT</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="Darsh_Thakor_Resume.pdf" class="resume-btn" target="_blank">📄 Resume</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Landing -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="tagline">"I don't predict the future, I model it."</div>
+                <h1>Hi There! <span class="wave">👋</span></h1>
+                <h2>I'M</h2>
+                <div class="name">Darsh Thakor</div>
+                <div class="title">
+                    <span class="typewriter" id="typewriter"></span>
+                </div>
+                
+                <div class="contact-icons">
+                    <a href="tel:+13154918739">📞 +1 (315) 491-8739</a>
+                    <a href="mailto:darshthakor5901@gmail.com">✉️ Email</a>
+                    <a href="https://www.linkedin.com/in/darsh-thakor" target="_blank">💼 LinkedIn</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-illustration">
+                    <div class="floating-card">
+                        <div>import pandas as pd</div>
+                        <div style="color: #764ba2;">df.analyze()</div>
+                    </div>
+                    <div class="floating-card">
+                        <div>SELECT * FROM</div>
+                        <div style="color: #764ba2;">insights</div>
+                    </div>
+                    <div class="floating-card">
+                        <div>model.predict(</div>
+                        <div style="color: #764ba2;">future_data)</div>
+                    </div>
+                    <div class="center-icon">📊</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+            ↓ Scroll Down
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2 class="section-title">LET ME INTRODUCE MYSELF</h2>
+            <div class="about-text" style="max-width: 900px; margin: 0 auto;">
+                <p>I'm an <strong>analytical professional</strong> with hands-on experience in analyzing large datasets, building machine learning models, and exploring trends in workforce, compliance, and operational datasets.</p>
+                
+                <p>I'm fluent in <strong>Python, SQL, and R</strong>, and experienced with <strong>Power BI</strong> to organize data, create reports, and share insights that help improve decisions.</p>
+                
+                <p>My field of interest includes <strong>Machine Learning, Data Engineering,</strong> and <strong>Business Analytics</strong> - applying data-driven insights to solve real-world problems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack-section">
+        <div class="tech-stack-content">
+            <h2 class="section-title">TECHNOLOGIES & TOOLS</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🐍</div>
+                    <div class="tech-name">Python</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📊</div>
+                    <div class="tech-name">R</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🗄️</div>
+                    <div class="tech-name">SQL</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📈</div>
+                    <div class="tech-name">Power BI</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📉</div>
+                    <div class="tech-name">Tableau</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">☁️</div>
+                    <div class="tech-name">AWS</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">❄️</div>
+                    <div class="tech-name">Snowflake</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔧</div>
+                    <div class="tech-name">dbt</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🤖</div>
+                    <div class="tech-name">Scikit-Learn</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔥</div>
+                    <div class="tech-name">PyTorch</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🧮</div>
+                    <div class="tech-name">Pandas</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🎯</div>
+                    <div class="tech-name">NumPy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="skills-content">
+            <h2 class="section-title">PROFESSIONAL SKILLSET</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Machine Learning</h3>
+                    <ul>
+                        <li>Classification & Regression</li>
+                        <li>Risk Modeling</li>
+                        <li>Forecasting</li>
+                        <li>Model Validation</li>
+                        <li>Scikit-Learn, Pandas, NumPy</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Analyst</h3>
+                    <ul>
+                        <li>SQL-based Analysis</li>
+                        <li>EDA</li>
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>Data Visualization</li>
+                        <li>Business Insights</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Engineer</h3>
+                    <ul>
+                        <li>Relational Databases (SQL)</li>
+                        <li>Data Warehousing & ETL</li>
+                        <li>AWS, Redshift, Snowflake</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Modeling</h3>
+                    <ul>
+                        <li>dbt (Data Build Tool)</li>
+                        <li>Star Schema Design</li>
+                        <li>Dimensional Modeling</li>
+                        <li>Data Quality Checks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="content-section">
+        <div class="section-content">
+            <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Data Analyst (Part-Time, Hybrid)</h3>
+                        <div class="company">St. John's Community Services - Syracuse University | Jan 2026 - Present</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="experience-details">
+                        <ul>
+                            <li>Collaborated with SJCS to track Direct Support Professional (DSP) employees across four states using Power BI dashboards</li>
+                            <li>Collected and processed workforce data from PayComm to calculate quarterly DSP retention rates and summarize workforce trends</li>
+                            <li>Built data models, created measures with DAX, and designed reports to visualize hiring, exits, and retention patterns for easy interpretation</li>
+                            <li>Analyzed the data to provide insights that help improve staffing, retention, and workforce planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Business Process Analyst</h3>
+                        <div class="company">Tessy Plastic's, Auburn, NY | Aug 2025 - Dec 2025</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="experience-details">
+                        <ul>
+                            <li>Examined clean-room manufacturing and warehouse data for glucose monitor production to find areas where processes were slow or inconsistent</li>
+                            <li>Calculated basic performance measures such as production time, rework rates, and material movement to understand overall efficiency</li>
+                            <li>Explored data to identify material handling and storage issues that affected production speed and monitored bottlenecks</li>
+                            <li>Used Lean Six Sigma principles and statistical analysis to suggest improvements for manufacturing processes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Intern - Data Analyst</h3>
+                        <div class="company">Adani Electricity Mumbai Limited, India | Jan 2024 - May 2024</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="experience-details">
+                        <ul>
+                            <li>Explored safety incident data using Python (Pandas, Matplotlib) by grouping records by location and incident type</li>
+                            <li>Built Power BI dashboards to monitor basic safety metrics such as signboard coverage and compliance status</li>
+                            <li>Ran simple A/B comparisons on the Business Excellence SharePoint site to check how users interacted with different layouts</li>
+                            <li>Used SQL queries to review internal data related to safety processes and employee feedback</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="content-section">
+        <div class="section-content">
+            <h2 class="section-title">FEATURED PROJECTS</h2>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Crime Detection in Syracuse using Machine Learning</h3>
+                        <div class="company">Jan 2025 - May 2025</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="project-description">Comprehensive crime risk prediction system analyzing large-scale incident data from Syracuse Open Data Portal, combining spatial analysis with machine learning to forecast crime patterns and classify city zones by risk level.</p>
+                    <div class="project-details">
+                        <h4>Key Features & Results:</h4>
+                        <ul>
+                            <li>Analyzed large-scale crime incident data (2023–2024) along with monthly unemployment rates to study hourly, monthly, and seasonal crime trends</li>
+                            <li>Created a grid-based spatial identifier converting latitude/longitude into uniform city zones for area-wise crime frequency and risk analysis</li>
+                            <li>Built SARIMA time-series models on aggregated crime counts to forecast monthly crime trends and capture recurring seasonal patterns</li>
+                            <li>Trained Random Forest classifier using time, location, crime type, and unemployment features to classify city areas into Low, Medium, and High crime-risk zones</li>
+                            <li><strong>Achieved 88.6% accuracy</strong> in risk zone classification</li>
+                        </ul>
+                        <h4>Technologies Used:</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">SARIMA</span>
+                            <span class="tag">Random Forest</span>
+                            <span class="tag">Scikit-Learn</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Geospatial Analysis</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/darsht05/Syracuse-Crime-Prediction-Analysis.git" target="_blank" class="github-btn">
+                        <span>🔗 View on GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Electricity Demand Forecasting in North & South Carolina</h3>
+                        <div class="company">Aug 2024 - Dec 2024</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="project-description">Predictive analytics system for forecasting electricity demand across 5,000 households, analyzing peak-load scenarios and blackout risks under climate change conditions with interactive R Shiny dashboard.</p>
+                    <div class="project-details">
+                        <h4>Key Features & Results:</h4>
+                        <ul>
+                            <li>Built predictive machine learning models (Regression, Random Forest) to forecast electricity demand across 5,000 households</li>
+                            <li>Analyzed peak-load and blackout risk under rising summer temperatures using time-series forecasting and statistical analysis</li>
+                            <li>Conducted hypothesis testing and scenario analysis (temperature increase, housing age, cooling systems) to quantify demand stress</li>
+                            <li>Developed an R Shiny dashboard for demand forecasting, data visualization, and scenario-based energy planning</li>
+                        </ul>
+                        <h4>Technologies Used:</h4>
+                        <div class="tech-tags">
+                            <span class="tag">R</span>
+                            <span class="tag">R Shiny</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Random Forest</span>
+                            <span class="tag">Time Series</span>
+                            <span class="tag">Statistical Analysis</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/darsht05/Energy-consumption-and-Forecasting-System-.git" target="_blank" class="github-btn">
+                        <span>🔗 View on GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div>
+                        <h3>Healthcare Data Warehouse using Snowflake & dbt</h3>
+                        <div class="company">Aug 2025 - Dec 2025</div>
+                    </div>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="project-description">Enterprise-grade ELT pipeline transforming raw healthcare data into analytics-ready tables, enabling reliable reporting on patient activity, treatment costs, and employee performance.</p>
+                    <div class="project-details">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Built an ELT pipeline in Snowflake using dbt, transforming raw hospital, patient, treatment, and employee data into analytics-ready tables</li>
+                            <li>Modeled fact and dimension tables with staging layers and data quality checks to support consistent Power BI reporting</li>
+                            <li>Enabled reliable analysis of patient activity, treatment costs, and employee performance through centralized data models</li>
+                            <li>Implemented data quality validations and testing framework for data integrity</li>
+                        </ul>
+                        <h4>Technologies Used:</h4>
+                        <div class="tech-tags">
+                            <span class="tag">Snowflake</span>
+                            <span class="tag">dbt</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">ELT Pipeline</span>
+                            <span class="tag">Data Modeling</span>
+                            <span class="tag">Power BI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+        <div class="education-content">
+            <h2 class="section-title">EDUCATION</h2>
+            <div class="education-card">
+                <h3>Syracuse University</h3>
+                <div class="date">School of Information Studies | May 2026</div>
+                <p><strong>M.S. Applied Data Science</strong></p>
+                <p><strong>Relevant Coursework:</strong> Applied Machine Learning, Data Warehouse, Lean Six Sigma, Scripting with Data Analysis</p>
+            </div>
+            <div class="education-card">
+                <h3>University of Mumbai</h3>
+                <div class="date">Vidyavardhini's College of Engineering and Technology | July 2023</div>
+                <p><strong>Bachelor of Engineering in Computer Engineering</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <div class="testimonial-content">
+            <h2 class="section-title">WHAT PEOPLE SAY</h2>
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">
+                    I had the opportunity to mentor Darsh Thakor during his internship at Adani Electricity. He applied strong data analysis skills to real-world safety data—using Python, SQL, and Power BI to uncover patterns and build dashboards that improved safety compliance visibility. Darsh also optimized our SharePoint engagement through A/B testing and played a key role in backend development for mapping safety KPIs. A sharp and reliable data talent.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SB</div>
+                    <div class="author-info">
+                        <h4>Sameer Bhoire</h4>
+                        <p>Assistant Vice President at Adani Electricity Mumbai Limited</p>
+                        <p style="color: #667eea; font-size: 0.9rem; margin-top: 0.3rem;">Mentor during internship</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2 class="section-title">LET'S CONNECT</h2>
+            <p class="contact-intro">
+                I'm actively seeking opportunities in <strong>Data Science, Data Analytics, and Machine Learning Engineering</strong>. 
+                Whether you have a project, job opportunity, or just want to connect, I'd love to hear from you!
+            </p>
+
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-card-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:darshthakor5901@gmail.com">darshthakor5901@gmail.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">📞</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+13154918739">+1 (315) 491-8739</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/darsh-thakor" target="_blank">Connect with me</a>
+                </div>
+            </div>
+
+            <p class="cta-text">📍 Based in Syracuse, NY | Open to Remote & Relocation</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Darsh Yogesh Thakor. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/darsh-thakor" target="_blank" title="LinkedIn">💼</a>
+            <a href="https://github.com/darsht05" target="_blank" title="GitHub">💻</a>
+            <a href="mailto:darshthakor5901@gmail.com" title="Email">📧</a>
+        </div>
+    </footer>
+
+    <script>
+        // Typewriter effect with multiple roles
+        const roles = [
+            'Data Scientist!',
+            'Data Analyst!',
+            'ML Engineer!',
+            'Business Analyst!'
+        ];
+        
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseTime = 2000;
+
+        function typeWriter() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typewriterElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                // Pause at end of word
+                isDeleting = true;
+                setTimeout(typeWriter, pauseTime);
+                return;
+            } else if (isDeleting && charIndex === 0) {
+                // Move to next role
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeWriter, 500);
+                return;
+            }
+
+            const speed = isDeleting ? deletingSpeed : typingSpeed;
+            setTimeout(typeWriter, speed);
+        }
+
+        // Start typewriter effect when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 500);
+        });
+
+        // Smooth scroll for all navigation links including resume
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Accordion functionality for both Experience and Projects
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all accordion items in the same section
+                const section = item.closest('.content-section, .education-section');
+                if (section) {
+                    section.querySelectorAll('.accordion-item').forEach(accItem => {
+                        accItem.classList.remove('active');
+                    });
+                }
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
